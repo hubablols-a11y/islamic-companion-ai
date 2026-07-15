@@ -1,0 +1,551 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head><base href="https://d16ilfvy4mv02r.cloudfront.net/workspaces/BeoDxR1ivTDcLMcLT8L98biOcpOjWXGa/dd89fafc-d73f-485f-a149-0a25ad5aadeb/files/">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Islamic Companion AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --emerald:#0f5132; --emerald-light:#1a7a4c; --gold:#c9a227; --gold-light:#e6c458;
+    --cream:#faf7f0; --ink:#1b1f1c; --muted:#6b7a70; --card:#ffffff;
+    --shadow: 0 10px 30px rgba(15,81,50,0.08);
+    --radius: 18px;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{
+    font-family:'Poppins',sans-serif; background:linear-gradient(180deg,#f4f1e6 0%, #faf7f0 40%);
+    color:var(--ink); min-height:100vh;
+  }
+  .arabic{font-family:'Amiri', serif;}
+  /* Header */
+  header{
+    background:linear-gradient(120deg,var(--emerald) 0%, #0b3d26 100%);
+    color:#fff; padding:28px 24px 60px; position:relative; overflow:hidden;
+    text-align:center;
+  }
+  header::before{
+    content:""; position:absolute; inset:0; opacity:.12;
+    background-image: radial-gradient(circle at 20% 20%, var(--gold) 0, transparent 40%),
+                       radial-gradient(circle at 80% 60%, var(--gold) 0, transparent 40%);
+  }
+  header h1{ font-size:2rem; font-weight:600; letter-spacing:.5px; position:relative;}
+  header .sub-ar{ font-family:'Amiri',serif; font-size:1.4rem; color:var(--gold-light); margin-top:6px; position:relative;}
+  header p.tag{ opacity:.85; margin-top:6px; font-weight:300; position:relative;}
+  nav{
+    display:flex; gap:6px; justify-content:center; flex-wrap:wrap;
+    margin-top:-32px; position:relative; z-index:5; padding:0 12px;
+  }
+  nav button{
+    background:#fff; border:none; padding:10px 18px; border-radius:30px;
+    font-family:'Poppins',sans-serif; font-size:.85rem; font-weight:500; color:var(--emerald);
+    cursor:pointer; box-shadow:var(--shadow); transition:.2s;
+  }
+  nav button.active, nav button:hover{ background:var(--emerald); color:#fff; }
+  main{ max-width:1080px; margin:36px auto 80px; padding:0 20px; }
+  .panel{ display:none; animation:fade .35s ease; }
+  .panel.active{ display:block; }
+  @keyframes fade{ from{opacity:0; transform:translateY(8px);} to{opacity:1; transform:translateY(0);} }
+
+  .grid{ display:grid; gap:20px; }
+  .grid-2{ grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); }
+  .grid-3{ grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); }
+
+  .card{
+    background:var(--card); border-radius:var(--radius); padding:22px;
+    box-shadow:var(--shadow); border:1px solid rgba(15,81,50,0.06);
+  }
+  .card h3{ color:var(--emerald); font-size:1.05rem; margin-bottom:12px; display:flex; align-items:center; gap:8px;}
+  .card h3 .icon{ font-size:1.3rem; }
+  .muted{ color:var(--muted); font-size:.88rem; }
+
+  .badge{ display:inline-block; background:rgba(201,162,39,.15); color:var(--gold); padding:3px 10px; border-radius:20px; font-size:.72rem; font-weight:600; }
+
+  /* Dashboard */
+  .dash-hero{
+    background:linear-gradient(120deg,#0f5132,#1a7a4c); color:#fff; border-radius:var(--radius);
+    padding:26px; margin-bottom:22px; box-shadow:var(--shadow);
+    display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px;
+  }
+  .dash-hero .prayer-next{ font-size:1.6rem; font-weight:600; }
+  .dash-hero .prayer-time{ color:var(--gold-light); font-size:2.1rem; font-weight:700; }
+  .progress-bar{ height:8px; background:#eee; border-radius:6px; overflow:hidden; margin-top:8px;}
+  .progress-bar span{ display:block; height:100%; background:linear-gradient(90deg,var(--gold),var(--emerald-light)); }
+
+  .habit-item{ display:flex; justify-content:space-between; align-items:center; padding:10px 0; border-bottom:1px solid #f0ede3;}
+  .habit-item:last-child{ border-bottom:none; }
+  .habit-item label{ display:flex; align-items:center; gap:10px; cursor:pointer; }
+  .habit-item input[type=checkbox]{ width:18px; height:18px; accent-color:var(--emerald); }
+  .streak{ font-size:.75rem; color:var(--gold); font-weight:600; }
+
+  /* AI Assistant */
+  .chat-window{ height:420px; overflow-y:auto; background:#fbfaf5; border-radius:14px; padding:16px; border:1px solid #eee; display:flex; flex-direction:column; gap:14px;}
+  .msg{ max-width:80%; padding:12px 16px; border-radius:14px; line-height:1.5; font-size:.92rem; }
+  .msg.user{ align-self:flex-end; background:var(--emerald); color:#fff; border-bottom-right-radius:4px; }
+  .msg.ai{ align-self:flex-start; background:#fff; border:1px solid #eee; border-bottom-left-radius:4px; }
+  .msg.ai .disclaimer{ display:block; margin-top:8px; font-size:.75rem; color:var(--gold); font-style:italic; }
+  .chat-input{ display:flex; gap:10px; margin-top:14px; }
+  .chat-input input{ flex:1; padding:13px 16px; border-radius:30px; border:1px solid #ddd; font-size:.9rem; font-family:inherit;}
+  .chat-input button{ background:var(--emerald); color:#fff; border:none; padding:0 24px; border-radius:30px; cursor:pointer; font-weight:500;}
+  .chat-input button:hover{ background:var(--emerald-light); }
+  .suggestions{ display:flex; gap:8px; flex-wrap:wrap; margin-top:12px; }
+  .suggestions button{ background:#fff; border:1px solid #ddd; padding:6px 14px; border-radius:20px; font-size:.78rem; cursor:pointer; }
+  .suggestions button:hover{ border-color:var(--emerald); color:var(--emerald); }
+
+  /* Quran */
+  .quran-controls{ display:flex; gap:10px; flex-wrap:wrap; margin-bottom:18px; }
+  .quran-controls select, .quran-controls input{ padding:10px 14px; border-radius:10px; border:1px solid #ddd; font-family:inherit; font-size:.88rem;}
+  .quran-controls input{ flex:1; min-width:180px; }
+  .ayah{ padding:18px 0; border-bottom:1px solid #f0ede3; }
+  .ayah:last-child{ border-bottom:none; }
+  .ayah .ar{ font-family:'Amiri',serif; font-size:1.8rem; text-align:right; direction:rtl; color:var(--ink); line-height:2.2; margin-bottom:10px; }
+  .ayah .num{ display:inline-block; background:var(--gold); color:#fff; font-family:'Poppins'; font-size:.7rem; border-radius:50%; width:22px; height:22px; text-align:center; line-height:22px; margin-left:8px; }
+  .ayah .tr{ color:var(--muted); font-size:.92rem; margin-bottom:6px; }
+  .ayah .actions{ display:flex; gap:14px; margin-top:6px; }
+  .ayah .actions span{ font-size:.78rem; color:var(--emerald); cursor:pointer; }
+
+  /* Duas */
+  .dua-search{ padding:12px 18px; border-radius:30px; border:1px solid #ddd; width:100%; margin-bottom:18px; font-family:inherit; }
+  .dua-card{ background:#fff; border-radius:14px; padding:18px; margin-bottom:14px; box-shadow:var(--shadow); }
+  .dua-card h4{ color:var(--emerald); margin-bottom:8px; }
+  .dua-card .ar{ font-family:'Amiri',serif; font-size:1.4rem; text-align:right; direction:rtl; margin-bottom:8px; }
+  .dua-card .translit{ color:var(--gold); font-style:italic; font-size:.85rem; margin-bottom:6px; }
+  .dua-card .meaning{ color:var(--muted); font-size:.9rem; }
+
+  .loading{ text-align:center; padding:30px; color:var(--muted); }
+  footer{ text-align:center; padding:30px; color:var(--muted); font-size:.8rem; }
+  ::-webkit-scrollbar{ width:8px; } ::-webkit-scrollbar-thumb{ background:#ddd; border-radius:10px;}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🕌 Islamic Companion AI</h1>
+  <div class="sub-ar arabic">رفيقك في رحلة الإيمان</div>
+  <p class="tag">Learn • Worship • Grow — a gentle companion for your journey with Allah</p>
+</header>
+
+<nav id="nav">
+  <button data-panel="dashboard" class="active">Dashboard</button>
+  <button data-panel="assistant">AI Assistant</button>
+  <button data-panel="quran">Quran</button>
+  <button data-panel="prayer">Prayer Times</button>
+  <button data-panel="duas">Duas & Dhikr</button>
+</nav>
+
+<main>
+
+  <!-- DASHBOARD -->
+  <section class="panel active" id="dashboard">
+    <div class="dash-hero">
+      <div>
+        <div class="muted" style="color:#cde8d8;">Next Prayer</div>
+        <div class="prayer-next" id="dash-next-name">Loading...</div>
+        <div class="prayer-time" id="dash-next-time">--:--</div>
+      </div>
+      <div style="text-align:right;">
+        <div class="muted" style="color:#cde8d8;" id="dash-hijri">—</div>
+        <div class="badge" id="dash-location">📍 detecting location…</div>
+      </div>
+    </div>
+
+    <div class="grid grid-3">
+      <div class="card">
+        <h3><span class="icon">📖</span> Quran Progress</h3>
+        <p class="muted">Daily goal: <span id="quran-goal-txt">5 verses</span></p>
+        <div class="progress-bar"><span id="quran-progress-bar" style="width:0%"></span></div>
+        <p class="muted" style="margin-top:8px;" id="quran-progress-txt">0 / 5 today</p>
+      </div>
+      <div class="card">
+        <h3><span class="icon">🤲</span> Today's Dua</h3>
+        <p class="arabic ar" style="font-size:1.3rem; text-align:right;" id="dash-dua-ar">اللَّهُمَّ أَعِنِّي عَلَى ذِكْرِكَ وَشُكْرِكَ وَحُسْنِ عِبَادَتِكَ</p>
+        <p class="muted" style="margin-top:6px;">O Allah, help me to remember You, thank You, and worship You well.</p>
+      </div>
+      <div class="card">
+        <h3><span class="icon">🔥</span> Habit Streak</h3>
+        <p style="font-size:2rem; color:var(--emerald); font-weight:700;" id="dash-streak">0 days</p>
+        <p class="muted">Keep showing up — consistency is loved by Allah 🌿</p>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:20px;">
+      <h3><span class="icon">✅</span> Daily Habit Builder</h3>
+      <div id="habit-list"></div>
+    </div>
+  </section>
+
+  <!-- AI ASSISTANT -->
+  <section class="panel" id="assistant">
+    <div class="card">
+      <h3><span class="icon">🤖</span> AI Islamic Assistant</h3>
+      <p class="muted" style="margin-bottom:14px;">Ask about the Quran, Hadith, worship, duas, or Islamic history. I share simple, respectful explanations with references where possible — and I'll always tell you when a question needs a qualified scholar.</p>
+      <div class="chat-window" id="chat-window"></div>
+      <div class="suggestions">
+        <button onclick="askSuggested('How do I perform wudu?')">How do I perform wudu?</button>
+        <button onclick="askSuggested('What is the meaning of Surah Al-Fatiha?')">Meaning of Al-Fatiha</button>
+        <button onclick="askSuggested('What breaks the fast?')">What breaks the fast?</button>
+        <button onclick="askSuggested('Give me a dua for anxiety')">Dua for anxiety</button>
+      </div>
+      <div class="chat-input">
+        <input type="text" id="chat-input" placeholder="Type your question here...">
+        <button onclick="sendChat()">Send</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- QURAN -->
+  <section class="panel" id="quran">
+    <div class="card">
+      <h3><span class="icon">📖</span> Quran Companion</h3>
+      <div class="quran-controls">
+        <select id="surah-select"></select>
+        <select id="translation-select">
+          <option value="en.sahih">English — Saheeh International</option>
+          <option value="en.pickthall">English — Pickthall</option>
+          <option value="ur.jalandhry">Urdu — Jalandhry</option>
+          <option value="fr.hamidullah">French — Hamidullah</option>
+        </select>
+        <button onclick="loadSurah()" style="background:var(--emerald); color:#fff; border:none; padding:10px 20px; border-radius:10px; cursor:pointer;">Load</button>
+      </div>
+      <input type="text" class="dua-search" id="verse-search" placeholder="Search a verse or keyword (e.g. patience, mercy)...">
+      <div id="quran-content" class="loading">Select a Surah to begin reading 🌙</div>
+    </div>
+  </section>
+
+  <!-- PRAYER TIMES -->
+  <section class="panel" id="prayer">
+    <div class="grid grid-2">
+      <div class="card">
+        <h3><span class="icon">🕰️</span> Today's Prayer Times</h3>
+        <div id="prayer-times-list" class="loading">Fetching prayer times for your location…</div>
+      </div>
+      <div class="card">
+        <h3><span class="icon">✅</span> Prayer Tracker</h3>
+        <div id="prayer-tracker"></div>
+      </div>
+    </div>
+    <div class="card" style="margin-top:20px;">
+      <h3><span class="icon">🙏</span> How to Pray (Step by Step)</h3>
+      <div id="prayer-steps"></div>
+    </div>
+  </section>
+
+  <!-- DUAS -->
+  <section class="panel" id="duas">
+    <div class="card">
+      <h3><span class="icon">🤲</span> Duas & Dhikr Collection</h3>
+      <input type="text" class="dua-search" id="dua-filter" placeholder="Search by situation (e.g. morning, travel, anxiety, forgiveness)...">
+      <div id="dua-list"></div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  Islamic Companion AI — MVP demo · Quran data via alquran.cloud · Prayer times via Aladhan API<br>
+  For binding religious rulings (fatwas), always consult a qualified scholar.
+</footer>
+
+<script>
+/* ---------------- Navigation ---------------- */
+document.querySelectorAll('nav button').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+    document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById(btn.dataset.panel).classList.add('active');
+  });
+});
+
+/* ---------------- Local storage helpers ---------------- */
+const store = {
+  get(k, d){ try{ return JSON.parse(localStorage.getItem(k)) ?? d; }catch(e){ return d; } },
+  set(k, v){ localStorage.setItem(k, JSON.stringify(v)); }
+};
+
+/* ---------------- Habit Builder ---------------- */
+const defaultHabits = [
+  {id:'fajr', label:'Pray Fajr on time'},
+  {id:'quran', label:'Read Quran (5+ verses)'},
+  {id:'dhikr', label:'Morning & evening adhkar'},
+  {id:'charity', label:'Give something in charity'},
+  {id:'good', label:'One act of kindness today'}
+];
+function renderHabits(){
+  const today = new Date().toDateString();
+  let data = store.get('habits_'+today, {});
+  const list = document.getElementById('habit-list');
+  list.innerHTML = '';
+  defaultHabits.forEach(h=>{
+    const streak = store.get('streak_'+h.id, 0);
+    const row = document.createElement('div');
+    row.className = 'habit-item';
+    row.innerHTML = `<label><input type="checkbox" ${data[h.id]?'checked':''} data-id="${h.id}"> ${h.label}</label><span class="streak">🔥 ${streak}d</span>`;
+    row.querySelector('input').addEventListener('change', e=>{
+      const checked = e.target.checked;
+      data[h.id] = checked;
+      store.set('habits_'+today, data);
+      let s = store.get('streak_'+h.id, 0);
+      store.set('streak_'+h.id, checked ? s+1 : Math.max(0,s-1));
+      renderHabits();
+      updateDashStreak();
+    });
+    list.appendChild(row);
+  });
+}
+function updateDashStreak(){
+  const total = defaultHabits.reduce((sum,h)=>sum + store.get('streak_'+h.id,0), 0);
+  document.getElementById('dash-streak').textContent = total + ' days';
+}
+renderHabits(); updateDashStreak();
+
+/* Quran progress on dashboard */
+function updateQuranProgress(){
+  const today = new Date().toDateString();
+  const read = store.get('quran_read_'+today, 0);
+  const goal = store.get('quran_goal', 5);
+  document.getElementById('quran-goal-txt').textContent = goal + ' verses';
+  document.getElementById('quran-progress-txt').textContent = `${read} / ${goal} today`;
+  document.getElementById('quran-progress-bar').style.width = Math.min(100,(read/goal)*100) + '%';
+}
+updateQuranProgress();
+
+/* ---------------- AI Assistant (built-in, rule-based knowledge) ---------------- */
+const knowledgeBase = [
+  { keys:['wudu','ablution'], answer:`Wudu (ablution) steps:<br>1. Make intention (niyyah)<br>2. Say "Bismillah"<br>3. Wash hands 3x<br>4. Rinse mouth & nose 3x<br>5. Wash face 3x<br>6. Wash arms to elbows 3x (right, then left)<br>7. Wipe head once, then ears<br>8. Wash feet to ankles 3x (right, then left)<br><br>Reference: based on the Prophet ﷺ's practice as described in Sahih Bukhari & Muslim.` },
+  { keys:['fatiha','al-fatiha','al fatiha'], answer:`Surah Al-Fatiha ("The Opening") is the first chapter of the Quran, recited in every unit (rak'ah) of prayer. It is a prayer for guidance: praising Allah, affirming His mercy and sovereignty, and asking to be guided to the straight path.<br><br>Reference: Quran 1:1-7.` },
+  { keys:['break the fast','breaks fast','fasting invalid','nullify fast'], answer:`Common things that break the fast (in most schools of thought) include: eating or drinking intentionally, intentional vomiting, and sexual intercourse during fasting hours. Forgetful eating/drinking generally does NOT break the fast.<br><br>This can vary slightly between schools of jurisprudence (madhabs) — for detailed personal cases, please consult a qualified scholar.` },
+  { keys:['anxiety','anxious','worried','stress'], answer:`A beautiful dua for anxiety and distress:<br><br><span class="arabic" style="font-size:1.2rem;">اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْهَمِّ وَالْحَزَنِ</span><br><em>"Allahumma inni a'udhu bika minal-hammi wal-hazan"</em><br>"O Allah, I seek refuge in You from anxiety and grief."<br><br>Reference: Sahih al-Bukhari 6369.` },
+  { keys:['five pillars','pillars of islam'], answer:`The Five Pillars of Islam are:<br>1. Shahada — testimony of faith<br>2. Salah — the five daily prayers<br>3. Zakat — obligatory charity<br>4. Sawm — fasting in Ramadan<br>5. Hajj — pilgrimage to Makkah (if able)<br><br>Reference: Hadith of Jibril, Sahih Muslim.` },
+  { keys:['tayammum'], answer:`Tayammum is dry ablution using clean earth/sand, performed when water is unavailable or harmful to use. Steps: intend purification, strike palms on clean earth, wipe face once, then wipe arms to wrists.<br><br>Reference: Quran 4:43, 5:6.` },
+  { keys:['ramadan'], answer:`Ramadan is the ninth month of the Islamic calendar, when Muslims fast from dawn (Fajr) to sunset (Maghrib), increase Quran recitation, charity, and worship. It commemorates the revelation of the Quran.<br><br>Reference: Quran 2:185.` },
+];
+
+function findAnswer(q){
+  const lower = q.toLowerCase();
+  for (const item of knowledgeBase){
+    if (item.keys.some(k=>lower.includes(k))) return item.answer;
+  }
+  return null;
+}
+
+function appendMsg(text, who, disclaimer){
+  const win = document.getElementById('chat-window');
+  const div = document.createElement('div');
+  div.className = 'msg ' + who;
+  div.innerHTML = text + (disclaimer ? `<span class="disclaimer">${disclaimer}</span>` : '');
+  win.appendChild(div);
+  win.scrollTop = win.scrollHeight;
+}
+
+appendMsg(`Assalamu alaikum 🌙 I'm your Islamic Companion AI. Ask me about the Quran, Hadith, worship, or duas — I'll do my best to explain simply and honestly, and I'll always be upfront if a question needs a qualified scholar.`, 'ai');
+
+function sendChat(){
+  const input = document.getElementById('chat-input');
+  const q = input.value.trim();
+  if(!q) return;
+  appendMsg(q, 'user');
+  input.value = '';
+  setTimeout(()=>{
+    const found = findAnswer(q);
+    if (found){
+      appendMsg(found, 'ai', "This is a general explanation, not a religious ruling (fatwa). For personal or complex matters, please consult a qualified scholar.");
+    } else {
+      appendMsg(`That's a thoughtful question. This demo assistant has a limited built-in knowledge base right now, so I can't give a detailed answer to this specific question yet. What I can say: always approach questions about Islam with sincerity and humility, and for anything involving a religious ruling (halal/haram, fiqh matters, personal situations), please consult a qualified, trustworthy scholar or local imam.`, 'ai', "I'm an AI companion, not a scholar — I can share general knowledge, but not issue rulings.");
+    }
+  }, 500);
+}
+function askSuggested(q){
+  document.getElementById('chat-input').value = q;
+  sendChat();
+}
+document.getElementById('chat-input').addEventListener('keydown', e=>{ if(e.key==='Enter') sendChat(); });
+
+/* ---------------- Quran Reader (api.alquran.cloud) ---------------- */
+const surahList = [
+  [1,"Al-Fatiha",7],[2,"Al-Baqarah",286],[3,"Aal-E-Imran",200],[18,"Al-Kahf",110],
+  [19,"Maryam",98],[36,"Ya-Sin",83],[55,"Ar-Rahman",78],[56,"Al-Waqi'ah",96],
+  [67,"Al-Mulk",30],[112,"Al-Ikhlas",4],[113,"Al-Falaq",5],[114,"An-Nas",6]
+];
+const surahSelect = document.getElementById('surah-select');
+surahList.forEach(([num,name])=>{
+  const opt = document.createElement('option');
+  opt.value = num; opt.textContent = `${num}. ${name}`;
+  surahSelect.appendChild(opt);
+});
+
+async function loadSurah(){
+  const num = surahSelect.value;
+  const translation = document.getElementById('translation-select').value;
+  const content = document.getElementById('quran-content');
+  content.className = 'loading';
+  content.textContent = 'Loading verses…';
+  try{
+    const [arRes, trRes] = await Promise.all([
+      fetch(`https://api.alquran.cloud/v1/surah/${num}`),
+      fetch(`https://api.alquran.cloud/v1/surah/${num}/${translation}`)
+    ]);
+    const ar = await arRes.json();
+    const tr = await trRes.json();
+    content.className = '';
+    content.innerHTML = '';
+    ar.data.ayahs.forEach((ayah, i)=>{
+      const div = document.createElement('div');
+      div.className = 'ayah';
+      div.innerHTML = `
+        <div class="ar">${ayah.text}<span class="num">${ayah.numberInSurah}</span></div>
+        <div class="tr">${tr.data.ayahs[i].text}</div>
+        <div class="actions">
+          <span onclick="bookmarkAyah(${num},${ayah.numberInSurah})">🔖 Bookmark</span>
+          <span onclick="markRead(${num},${ayah.numberInSurah})">✅ Mark as read</span>
+        </div>`;
+      content.appendChild(div);
+    });
+  }catch(e){
+    content.innerHTML = `<p class="muted">Could not load Surah right now. Please check your connection and try again.</p>`;
+  }
+}
+function bookmarkAyah(surah, ayah){
+  let bm = store.get('bookmarks', []);
+  bm.push({surah, ayah, ts: Date.now()});
+  store.set('bookmarks', bm);
+  alert(`Bookmarked Surah ${surah}, Ayah ${ayah} 🔖`);
+}
+function markRead(surah, ayah){
+  const today = new Date().toDateString();
+  let read = store.get('quran_read_'+today, 0);
+  store.set('quran_read_'+today, read+1);
+  updateQuranProgress();
+}
+document.getElementById('verse-search').addEventListener('keydown', async e=>{
+  if(e.key !== 'Enter') return;
+  const term = e.target.value.trim();
+  if(!term) return;
+  const content = document.getElementById('quran-content');
+  content.className = 'loading'; content.textContent = 'Searching…';
+  try{
+    const res = await fetch(`https://api.alquran.cloud/v1/search/${encodeURIComponent(term)}/all/en.sahih`);
+    const data = await res.json();
+    content.className = '';
+    if(!data.data || !data.data.matches || !data.data.matches.length){
+      content.innerHTML = `<p class="muted">No results found for "${term}".</p>`; return;
+    }
+    content.innerHTML = '';
+    data.data.matches.slice(0,20).forEach(m=>{
+      const div = document.createElement('div');
+      div.className = 'ayah';
+      div.innerHTML = `<div class="tr"><strong>${m.surah.englishName} ${m.numberInSurah}:</strong> ${m.text}</div>`;
+      content.appendChild(div);
+    });
+  }catch(err){
+    content.innerHTML = `<p class="muted">Search failed. Please try again.</p>`;
+  }
+});
+
+/* ---------------- Prayer Times (Aladhan API) ---------------- */
+const prayerOrder = ['Fajr','Sunrise','Dhuhr','Asr','Maghrib','Isha'];
+async function loadPrayerTimes(){
+  const list = document.getElementById('prayer-times-list');
+  try{
+    const pos = await new Promise((res, rej)=>{
+      if(!navigator.geolocation) rej('no geo');
+      navigator.geolocation.getCurrentPosition(res, rej, {timeout:6000});
+    });
+    fetchPrayerTimes(pos.coords.latitude, pos.coords.longitude);
+  }catch(e){
+    // Fallback: Makkah coordinates
+    fetchPrayerTimes(21.4225, 39.8262, true);
+  }
+}
+async function fetchPrayerTimes(lat, lon, fallback){
+  document.getElementById('dash-location').textContent = fallback ? '📍 Default: Makkah' : '📍 Location detected';
+  try{
+    const res = await fetch(`https://api.aladhan.com/v1/timings?latitude=${lat}&longitude=${lon}&method=2`);
+    const data = await res.json();
+    const timings = data.data.timings;
+    const hijri = data.data.date.hijri;
+    document.getElementById('dash-hijri').textContent = `${hijri.day} ${hijri.month.en} ${hijri.year} AH`;
+    const list = document.getElementById('prayer-times-list');
+    list.className = '';
+    list.innerHTML = '';
+    let nextName='', nextTime='';
+    const now = new Date();
+    for(const name of prayerOrder){
+      const t = timings[name];
+      const [h,m] = t.split(':').map(Number);
+      const pt = new Date(); pt.setHours(h,m,0,0);
+      if(pt > now && !nextName){ nextName = name; nextTime = t; }
+      const row = document.createElement('div');
+      row.className = 'habit-item';
+      row.innerHTML = `<span>${name}</span><strong>${t}</strong>`;
+      list.appendChild(row);
+    }
+    if(!nextName){ nextName='Fajr (tomorrow)'; nextTime=timings['Fajr']; }
+    document.getElementById('dash-next-name').textContent = nextName;
+    document.getElementById('dash-next-time').textContent = nextTime;
+    renderPrayerTracker();
+  }catch(e){
+    document.getElementById('prayer-times-list').innerHTML = `<p class="muted">Could not fetch prayer times. Please try again later.</p>`;
+  }
+}
+function renderPrayerTracker(){
+  const today = new Date().toDateString();
+  let done = store.get('prayers_'+today, {});
+  const el = document.getElementById('prayer-tracker');
+  el.innerHTML = '';
+  ['Fajr','Dhuhr','Asr','Maghrib','Isha'].forEach(p=>{
+    const row = document.createElement('div');
+    row.className = 'habit-item';
+    row.innerHTML = `<label><input type="checkbox" ${done[p]?'checked':''} data-p="${p}"> ${p}</label>`;
+    row.querySelector('input').addEventListener('change', e=>{
+      done[e.target.dataset.p] = e.target.checked;
+      store.set('prayers_'+today, done);
+    });
+    el.appendChild(row);
+  });
+}
+loadPrayerTimes();
+
+const prayerSteps = [
+  "1. Face the Qiblah (direction of the Kaaba).",
+  "2. Make intention (niyyah) in your heart for the specific prayer.",
+  "3. Say 'Allahu Akbar' to begin (Takbiratul Ihram), raising hands to shoulders/ears.",
+  "4. Recite Surah Al-Fatiha, then another portion of the Quran (in first two rak'ahs).",
+  "5. Bow (Ruku') saying 'Subhana Rabbiyal Adheem' three times.",
+  "6. Rise and say 'Sami Allahu liman hamidah, Rabbana lakal hamd.'",
+  "7. Prostrate (Sujud) saying 'Subhana Rabbiyal A'la' three times.",
+  "8. Sit briefly, then prostrate again.",
+  "9. Repeat for the required number of rak'ahs, finishing with Tashahhud and Salam (turning head right then left)."
+];
+document.getElementById('prayer-steps').innerHTML = prayerSteps.map(s=>`<p style="margin-bottom:8px;">${s}</p>`).join('');
+
+/* ---------------- Duas & Dhikr ---------------- */
+const duas = [
+  {title:"Morning Remembrance", situation:"morning", ar:"أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ", translit:"Asbahna wa asbahal mulku lillah", meaning:"We have entered the morning, and the dominion belongs to Allah."},
+  {title:"Evening Remembrance", situation:"evening", ar:"أَمْسَيْنَا وَأَمْسَى الْمُلْكُ لِلَّهِ", translit:"Amsayna wa amsal mulku lillah", meaning:"We have entered the evening, and the dominion belongs to Allah."},
+  {title:"Before Eating", situation:"eating food", ar:"بِسْمِ اللَّهِ", translit:"Bismillah", meaning:"In the name of Allah."},
+  {title:"Before Traveling", situation:"travel journey", ar:"سُبْحَانَ الَّذِي سَخَّرَ لَنَا هَذَا", translit:"Subhanal-lathee sakhkhara lana hatha", meaning:"Glory to Him Who has subjected this to us."},
+  {title:"For Anxiety & Grief", situation:"anxiety worry stress grief", ar:"اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْهَمِّ وَالْحَزَنِ", translit:"Allahumma inni a'udhu bika minal-hammi wal-hazan", meaning:"O Allah, I seek refuge in You from anxiety and grief."},
+  {title:"Seeking Forgiveness", situation:"forgiveness repentance sin", ar:"أَسْتَغْفِرُ اللَّهَ وَأَتُوبُ إِلَيْهِ", translit:"Astaghfirullaha wa atubu ilayh", meaning:"I seek Allah's forgiveness and turn to Him in repentance."},
+  {title:"Entering the Home", situation:"home house entering", ar:"بِسْمِ اللَّهِ وَلَجْنَا", translit:"Bismillahi walajna", meaning:"In the name of Allah we enter."},
+  {title:"For Ease in Difficulty", situation:"difficulty hardship problem", ar:"اللَّهُمَّ لَا سَهْلَ إِلَّا مَا جَعَلْتَهُ سَهْلًا", translit:"Allahumma la sahla illa ma ja'altahu sahla", meaning:"O Allah, nothing is easy except what You make easy."},
+];
+function renderDuas(filter=''){
+  const list = document.getElementById('dua-list');
+  const f = filter.toLowerCase();
+  const filtered = duas.filter(d=> !f || d.title.toLowerCase().includes(f) || d.situation.includes(f));
+  list.innerHTML = filtered.length ? '' : '<p class="muted">No duas match that search.</p>';
+  filtered.forEach(d=>{
+    const div = document.createElement('div');
+    div.className = 'dua-card';
+    div.innerHTML = `<h4>${d.title}</h4><div class="ar arabic">${d.ar}</div><div class="translit">${d.translit}</div><div class="meaning">"${d.meaning}"</div>`;
+    list.appendChild(div);
+  });
+}
+renderDuas();
+document.getElementById('dua-filter').addEventListener('input', e=> renderDuas(e.target.value));
+</script>
+</body>
+</html>
